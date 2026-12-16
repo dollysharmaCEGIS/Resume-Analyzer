@@ -1,0 +1,27 @@
+{
+  "name": "resume-analyser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CEGIS resume analyser: resume bank and job matching",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "bcryptjs": "^3.0.3",
+    "fastify": "^5.12.10",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1"
+  }
+}

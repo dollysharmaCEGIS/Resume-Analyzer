@@ -1,0 +1,33 @@
+# Render Blueprint: creates the database and the web app together.
+# In Render: New → Blueprint → pick this repository.
+databases:
+  - name: resume-analyser-db
+    plan: free            # free databases expire after 30 days; choose a paid plan for ongoing use
+    region: singapore
+    databaseName: resume_analyser
+    user: resume_analyser
+
+services:
+  - type: web
+    name: resume-analyser
+    runtime: node
+    plan: free            # free web services sleep when idle; choose a paid plan to keep it always on
+    region: singapore
+    buildCommand: npm ci --omit=dev --omit=optional
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resume-analyser-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false       # Render asks you for this on first deploy
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_SAMPLES
+        value: "true"
+      - key: RETENTION_DAYS
+        value: "365"

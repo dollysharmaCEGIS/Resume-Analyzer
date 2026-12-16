@@ -1,0 +1,32 @@
+# Runs the whole app on one computer: database + web app.
+#   1. Copy .env.example to .env and set ADMIN_EMAIL and ADMIN_PASSWORD
+#   2. docker compose up -d
+#   3. Open http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: resume_analyser
+      POSTGRES_USER: resume_analyser
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resume_analyser"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://resume_analyser:${DB_PASSWORD:-change-me-db-password}@db:5432/resume_analyser
+      NODE_ENV: ${NODE_ENV:-development}
+    ports:
+      - "3000:3000"
+volumes:
+  dbdata:
